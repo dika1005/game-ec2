@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0c1c34">
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Kenali Claris dan para sahabatnya, jelajahi tiga wilayah, dan temukan gaya bermainmu di Epic Conquest 2. Konsep situs penggemar.">
+    <title>Epic Conquest 2 — Fajar di The Capital</title>
+    <link rel="icon" href="assets/art/lambang.svg" type="image/svg+xml">
+    <link rel="preload" as="image" href="assets/art/fajar.webp" fetchpriority="high">
+    <link rel="stylesheet" href="gaya.css">
+    <script src="gerak.js" defer></script>
+  </head>
+  <body>
+    <svg aria-hidden="true" width="0" height="0" class="sprites" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="i-compass" viewBox="0 0 32 32">
+          <circle cx="16" cy="16" r="12"/><path d="M16 1v5M16 26v5M1 16h5M26 16h5M6 6l2.5 2.5M26 26l-2.5-2.5M6 26l2.5-2.5M26 6l-2.5 2.5"/>
+          <path d="m22.7 9.3-9.1 4.3-4.3 9.1 9.2-4.3Z" fill="currentColor"/><circle cx="16" cy="16" r="1.35" fill="var(--gold)" stroke="none"/>
+        </symbol>
+        <symbol id="i-store" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4.5q0 1 1 1h14q1 0 1-1V15"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.7q0-1.6 1.6-.8l12.2 7.2q1.4.9 0 1.8L8.6 20.1q-1.6.8-1.6-.8Z"/></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+        <symbol id="i-audio" viewBox="0 0 24 24"><path d="M2.5 9v6h4l5 4V5l-5 4Z"/><path class="sound-wave" d="M15 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+        <symbol id="i-muted" viewBox="0 0 24 24"><path d="M2.5 9v6h4l5 4V5l-5 4ZM16 10l5 5m0-5-5 5"/></symbol>
+        <symbol id="i-dawn" viewBox="0 0 28 28"><path d="M3 19h22M6 23h16M8 18a6 6 0 0 1 12 0M14 3v6m-3-3 3-3 3 3M4.5 11l2.3 1.7M23.5 11l-2.3 1.7"/></symbol>
+        <symbol id="i-dusk" viewBox="0 0 28 28"><path d="M3 19h22M6 23h16M8 18a6 6 0 0 1 12 0M14 3v6m-3-3 3 3 3-3M4.5 11l2.3 1.7M23.5 11l-2.3 1.7"/></symbol>
+        <symbol id="i-night" viewBox="0 0 28 28"><path d="M23 17.1A9.6 9.6 0 0 1 11 4.3 10 10 0 1 0 23 17.1Z"/><path fill="currentColor" stroke="none" d="m19 3 1.1 4.3L24 8.4l-3.9 1.2L19 14l-1.3-4.4-4-1.2 4.1-1.2Z"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 32 32"><path d="M4 16h24M18 7l10 9-10 9"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 30 30"><path d="M15 27S6 17 6 12a9 9 0 1 1 18 0c0 5-9 15-9 15Z"/><path d="m15 5 1.5 5.5L21 12l-4.5 1.3L15 19l-1.6-5.7L9 12l4.4-1.5Z" fill="currentColor" stroke="none"/></symbol>
+        <symbol id="i-south" viewBox="0 0 60 44"><path d="M1 9h15l14 13L44 9h15M15 21l15 15 15-15M24 5l6 6 6-6"/><path fill="currentColor" stroke="none" d="m30 0 2 8 8 3-8 2-2 12-2-12-8-2 8-3Z"/></symbol>
+        <symbol id="i-external" viewBox="0 0 24 24"><path d="M5 19 18 6M7 6h11v11"/></symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#beranda">Langsung ke isi</a>
+    <header class="masthead">
+      <a href="#beranda" class="brand" aria-label="Epic Conquest 2, kembali ke beranda">
+        <img src="assets/art/lambang.svg" alt="" width="63" height="54">
+        <span>Epic<br>Conquest <b>2</b></span>
+      </a>
+      <nav class="chapters" aria-label="Bagian situs">
+        <a href="#beranda" aria-current="location">Beranda</a>
+        <a href="#karakter">Karakter</a>
+        <a href="#dunia">Dunia</a>
+        <a href="#bermain">Cara bermain</a>
+      </nav>
+      <div class="utilities">
+        <button type="button" id="music-button" class="round" aria-label="Aktifkan musik" title="Aktifkan musik" aria-pressed="false" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-muted"/></svg>
+        </button>
+        <button type="button" id="motion-button" class="round" aria-label="Jeda animasi" title="Jeda animasi" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
+        </button>
+        <a class="plaque download" href="#unduh"><svg class="icon" aria-hidden="true"><use href="#i-store"/></svg>Unduh</a>
+      </div>
+    </header>
+    <audio id="theme" src="assets/fajar.mp3" loop preload="none"></audio>
+    <main>
+      <section class="hero" id="beranda" aria-labelledby="title" data-sky="fajar">
+        <div class="scenery" aria-hidden="true">
+          <div class="landscape">
+            <div class="horizon">
+              <img class="sky" src="assets/art/fajar.webp" alt="" width="2560" height="1536" fetchpriority="high">
+              <img class="sky dusk" src="assets/art/senja.webp" alt="" width="2560" height="1536" fetchpriority="low">
+              <img class="sky night" src="assets/art/malam.webp" alt="" width="2560" height="1536" fetchpriority="low">
+              <div class="mist"></div>
+            </div>
+            <div class="overlook">
+              <img class="cliff" src="assets/art/tebing.webp" alt="" width="2560" height="768">
+              <svg class="traveller" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 450" fill="none" stroke-linejoin="round" stroke-linecap="round">
+              <defs>
+                <linearGradient id="twill" x2="1" y2=".3"><stop stop-color="#f99975"/><stop offset=".08" stop-color="#805066"/><stop offset=".26" stop-color="#313457"/><stop offset="1" stop-color="#111830"/></linearGradient>
+                <linearGradient id="shoe" x2="1" y2=".26"><stop stop-color="#ef9651"/><stop offset=".13" stop-color="#633947"/><stop offset=".41" stop-color="#30263b"/><stop offset="1" stop-color="#13192f"/></linearGradient>
+                <linearGradient id="red" x1="0" y1="1" x2=".82" y2="0"><stop stop-color="#531936"/><stop offset=".36" stop-color="#902242"/><stop offset=".82" stop-color="#ed443b"/><stop offset="1" stop-color="#ff9356"/></linearGradient>
+                <linearGradient id="silk" x2=".95" y2=".47"><stop stop-color="#ffdd8d"/><stop offset=".06" stop-color="#ff6a3c"/><stop offset=".22" stop-color="#cc2534"/><stop offset=".6" stop-color="#911e3b"/><stop offset="1" stop-color="#ff6341"/></linearGradient>
+                <linearGradient id="trim" x2=".65" y2=".56"><stop stop-color="#fffddb"/><stop offset=".24" stop-color="#ffcb76"/><stop offset=".62" stop-color="#bb6b3e"/><stop offset="1" stop-color="#743447"/></linearGradient>
+                <linearGradient id="hair" x1=".04" y1=".1" x2=".66" y2=".55"><stop stop-color="#ffce72"/><stop offset=".14" stop-color="#ae5d40"/><stop offset=".35" stop-color="#693a42"/><stop offset=".78" stop-color="#37243a"/><stop offset="1" stop-color="#221831"/></linearGradient>
+                <linearGradient id="face" x2=".92" y2="0"><stop stop-color="#fff0a9"/><stop offset=".38" stop-color="#ef8f62"/><stop offset="1" stop-color="#8c3b40"/></linearGradient>
+              </defs>
+              <!-- Lining and split panels of the travelling coat -->
+              <path fill="#17192f" stroke="#50283a" stroke-width="2" d="M75 163Q35 258 8 305q27-23 54-18 23 5 55-10 30 26 68 13t81 10q-61-75-109-123Z"/>
+              <path fill="#5a233d" d="M87 165Q61 269 9 306 45 256 56 218L42 257l33-90ZM191 243l62 49-58-17Z"/>
+              <path fill="#ae4a40" d="m64 217-9 36-14 20 8-2-39 33q37-49 54-87"/>
+              <!-- Legs -->
+              <path fill="url(#twill)" stroke="#221c32" stroke-width="2" d="m76 197 43 4-19 70-5 20-7 17-28-6 6-13-1-8 4-18-2-48Z"/>
+              <path fill="url(#twill)" d="m107 216 20 48 6 21-1 9 7 13 29-8-5-18-5-42-10-36Z"/>
+              <path fill="#11192f" d="m70 275 24-18-8 19 14-7-12 17-18 7 5-10Zm66-6 24 7-15-15 9-2-15-10-12 8Zm1 24 18-4 9-9-29 4Z"/>
+              <path fill="#b36850" d="m66 278 3-19 1 10 8-4Zm63-11 12 15-9-4Z"/>
+              <!-- Boots, cuffs, buckles -->
+              <path fill="url(#shoe)" stroke="#151529" stroke-width="2.7" d="M62 292q13 9 31 6l6 6-9 9-6 33-13 39 2 11-2 9 2 3-3 13H56l-4-3-11 7-35 1v-8l23-12 13-14 8-27 7-38-3-17-3-12Z"/>
+              <path fill="#29243c" d="M62 311q17 7 26 4l-8 23-17 31 4-28-5-6Zm-20 91 13 10-28 4Z"/>
+              <path fill="#111627" d="m8 421 25-3 26-9 12-2-1 14H54l-5-2-12 7-33 1Z"/>
+              <path fill="url(#trim)" d="M63 288q8 8 34 9l-2 5q-15 4-41-6Zm-8 29q8 7 16 6l-1 5-13-3-10 54-5 11 10-64Z"/>
+              <path stroke="#fda562" stroke-width="1.6" d="m9 417 21-12 8-12 9-27 10-46-5-11-1-12 11-7 3-5"/>
+              <path fill="#543341" d="m46 373 30 7-3 8-29-7Zm-2 18 30-4-1 8-31 3Z"/>
+              <path stroke="#e4915b" stroke-width="1.6" d="m44 377 11 4 3-6-10-3Zm12-43 4 2 1-10-4-1Z"/>
+              <path fill="url(#shoe)" stroke="#151629" stroke-width="2.4" d="M130 295q20 3 39-6l5 18-2 13 2 34 1 26 5 12-2 4q1 10 14 13l7 12-1 5-32-1-8-5-3 4-15-1 1-12 2-11-4-5 2-21-7-29-1-20-5-14Z"/>
+              <path fill="#211d35" d="m143 318 22-7-4 19 6 44-13 16 1-20Zm1 79 22 2 10-9-9-9-11 11Z"/>
+              <path fill="url(#trim)" d="M128 293q15 4 41-7l2 6q-18 10-43 6Zm4 26 13 48 1-24 7-13-12 6-6-19Z"/>
+              <path fill="#101427" d="m140 413 11 2 11-2 19 6h17l3 6-3 4-34-2-9-5-2 4-14-2Z"/>
+              <path fill="#573647" d="m138 374 35-6 1 9-34 5Zm2 11 35 2 2 9-39-4Z"/>
+              <path stroke="#cc7b4c" stroke-width="1.7" d="m140 375 12-3 1 7-11 1Zm3 12 6 1"/>
+              <path d="m131 294-2 14 5 11v17l8 37-2 17 2 15-2 15" stroke="#e7915a"/>
+              <!-- Far arm and glove -->
+              <path fill="#26203d" stroke="#221932" stroke-width="2" d="M152 91q18 31 14 50l4 16 18 31-4 11 10 10-1 12-10 4-14-12-17-33-18-41Z"/>
+              <path fill="#593348" d="m170 156 13 19-4 4-14-16Z"/>
+              <!-- Fitted long coat -->
+              <path fill="url(#twill)" stroke="#15182e" stroke-width="2" d="M63 155 80 96l34-27 34 16 10 23-18 49 2 19c27 36 61 71 103 98q-72-15-96 5l-39-57-11 7-39 44-27 14q21-30 31-88l6-31Z"/>
+              <path fill="#161d39" d="M120 154q24 87 80 118l-29 3-41-37 11 20-36-50-18 3-25 41 22-67Z"/>
+              <path fill="#3a405c" d="m98 175-25 50 14-12-3 14 18-24 27 31-18-56Zm54 13q36 53 73 77l-34-12Z"/>
+              <path d="m63 202-16 56-12 24 22-12 28-30m44 3 21 31q29-20 82-5" stroke="url(#trim)" stroke-width="2"/>
+              <path fill="#e68d49" d="m52 249 1 9 7 1-11 9-1-12Zm101 10 3 8 10 1-10 4-8-6Z"/>
+              <path fill="#17182b" d="M76 97 57 86l11 52 21 15-5-29 13 8Z"/>
+              <path fill="#824447" d="m60 158 84 11 3 14-80-12Z"/>
+              <path fill="#51293a" d="m64 168 80-15-2 14-72 15Z"/>
+              <path d="m59 158 85 12m-81-1 81-16" stroke="url(#trim)" stroke-width="2.2"/>
+              <path fill="#56303d" stroke="url(#trim)" stroke-width="1.8" d="M73 169 60 174l-5 27 22 4 6-25Z"/>
+              <path fill="#221b31" d="m61 182 11 11 8-7-6 16-18-2Z"/>
+              <circle cx="69" cy="187" r="2.5" fill="#ffba66"/>
+              <path stroke="#e39251" stroke-width="2" d="m94 163 10-3 2 9-10 3Z"/>
+              <!-- Near arm -->
+              <path fill="url(#twill)" stroke="#252039" stroke-width="2" d="M74 82Q49 85 51 113l-4 23-4 10 4 11-6 16 1 10 15 10 12-23-2-12 6-18 4-39Z"/>
+              <path fill="#1c1931" d="m55 131 14-14-6 28-10 15 12-6-1 13-14 4 6-22-7 3Z"/>
+              <path fill="#6a3940" stroke="#241e30" stroke-width="2" d="M41 155q16 8 29 4l-13 45-20-6 3-31Z"/>
+              <path fill="url(#trim)" d="m41 154 29 6-3 5-25-5-2 24-4 12 4-32Zm-4 36 21 7-2 6-21-7Z"/>
+              <path fill="#311f33" d="m46 164 6 11 11-7-5 19-4 6-11-5Z"/>
+              <path fill="url(#shoe)" stroke="#21172e" stroke-width="1.2" d="m38 196 17 7 3 7-4 9-3-6-2 9-11 1-5-9Z"/>
+              <path stroke="#f8a159" stroke-width="1.5" d="M52 106l-4 26-5 15 1 8-4 6v13l-4 19 2 4-5 16 4 7"/>
+              <!-- Ujung syal -->
+              <g class="scarf-upper">
+              <path fill="url(#red)" d="M114 68c51 6 51-26 112-12 56 13 70-35 134-17q-32 1-43 32l-18-2c-52 25-73-5-123 5q-28 8-46 18Z"/>
+              <path fill="#b52b3d" d="M121 75c67-35 94 8 149-21 57-30 75-11 103-13-37 8-62-10-88 13-46 39-81-1-128 25Z"/>
+              <path fill="#f55c36" d="M143 73c80-19 99 29 170-21-42 44-108 15-158 28Z"/>
+              <path stroke="#ffb867" stroke-width="2.1" d="M135 68c57-34 84 10 150-20q30-20 69-10"/>
+              </g>
+              <g class="scarf-lower">
+              <path fill="#7d1c36" d="M182 62c33 6 68 35 127 5 47-26 62 1 112-25-23 20-74 14-95 29 31-9 56 9 83-4-41 35-83-9-120 18-42 20-84-11-112-10Z"/>
+              <path d="M206 65c73 46 99-22 173-10" stroke="#ff7650" stroke-width="1.8"/>
+              </g>
+              <!-- Hair and profile -->
+              <path fill="url(#face)" stroke="#843634" stroke-width="1.2" d="m87 23-8 13-1 9-4 6 4 2 3 10 10 1 3 19 25-7 1-30-6-28Z"/>
+              <path fill="#352036" d="M81 42q3-4 9-3l-5 1-2 5Zm-1 6 4-2-3 3Z"/>
+              <path fill="#ffc663" d="m77 53 5 2-3 1Zm4 7 6 3-6-1Z"/>
+              <path fill="url(#hair)" stroke="#592436" stroke-width="1.35" d="M76 54Q77 34 74 32l-6 5q9-25 24-25l-8-5 14 2q-4-7-13-6 11-6 23 6l15-6-6 6q11-1 19 8l12-1-9 6 14 10-12-2q2 10 18 11-9 5-21 0l11 9-12-3 6 10-12-4 7 15-12-7 5 13-12-6-8 5-7-13-6 5 1-15-4 7-6-25q-8 6-7 18l-4-12Z"/>
+              <path fill="#6a343f" d="m87 27 7-14 14-2 9 3-8 3q12-1 24 10l-12-4 13 11-16-8 7 8-18-10 4 5-13-5-3 14-2-13-5 9Z"/>
+              <path fill="#cb7145" d="m74 26 14-11-4 7 9-5-12 13 4-2-5 10-3-9-9 8Zm19-14 14-2 5 4-11-1-9 6Zm3-10 13 6-7-1Z"/>
+              <path d="M74 49q2-11 0-16l-6 4q9-25 23-25l-7-6 14 2q-5-6-13-5 12-6 24 6l12-6M80 44l-1 1-4 6 3 1 3 10 9 2" stroke="#ffdc8d" stroke-width="1.75"/>
+              <path d="M82 21q8-7 14-7M92 34q4-23 22-16m6-5 13 5m-9 17q7 7 17 9" stroke="#cf6b43" stroke-width="1.4"/>
+              <path d="m92 42 4-3 3 2-3 8-3 1Z" fill="#da694a"/>
+              <circle cx="94" cy="48" r="2" fill="#ffce71"/>
+              <path d="m94 49 1 7" stroke="#ffb352" stroke-width="1.3"/>
+              <!-- Jubah merah -->
+              <g class="mantle">
+              <path fill="url(#red)" stroke="#641833" stroke-width="2" d="M85 70q30 2 43-6c22 18 56 12 86 48 24 29 64 37 102 37 50 0 69-16 115-11q-32 6-52 32l14-1q-63 44-128 27 20 18 60 23l-19 4 29 13q-91-10-142-36c10 12 19 25 56 45-44-7-76-34-95-57-29-36-40-73-81-82L53 98 60 85Z"/>
+              <path fill="#591b3a" d="M117 80c41 7 56 50 101 78 56 36 103 25 132 19q-23 18-72 17l-30-4 33 16q-99-8-142-90 2 44 54 88-42-19-57-47-30-45-64-55Z"/>
+              <path fill="#85203c" d="M126 85q47 27 68 59 44 51 117 43-72 17-112-27-34-29-42-31 21 46 102 78-59-10-85-47Z"/>
+              <path fill="#ed5035" d="M158 89q58 39 72 60c31 32 123 2 176-6-31 10-73 35-132 27-52-3-50-35-116-81"/>
+              <path fill="#751e3e" d="M161 87c45-1 85 61 175 62 17 0 30-4 44-5-114 31-147-17-219-57"/>
+              <path fill="#ffac58" d="M213 112q25 29 102 37c50 0 69-16 116-11-43 0-78 18-115 16q-74-1-103-42"/>
+              <path fill="#f45531" d="M208 167c43 32 78 54 110 58q-64-1-110-58m-55 4c17 18 51 61 91 72q-62-9-91-72"/>
+              <path d="M410 144q-26 7-44 32l7-1q-51 29-115 18 16 20 57 27m-8 4q-79-18-123-53 8 37 51 67" stroke="#ee9852" stroke-width="1.7"/>
+              </g>
+              <path fill="url(#silk)" stroke="#822135" stroke-width="1.6" d="m65 71 6-13q13 3 29 1l19 3 19-4 14 9-5 5 16 15-23-3-26 11-32 3-29-4-5-6 13-9Z"/>
+              <path fill="#882039" d="m61 83 25-1 33-17-15 13 32-14-17 13 24-2-41 17-28 2-20-4Z"/>
+              <path fill="#f74a30" d="M71 58q19 5 41 3l-30 7-11 8-11 1Z"/>
+              <path fill="#fe8546" d="M50 87q30 1 45-8L76 91l-21 1Z"/>
+              <path d="M52 89q31 11 67-3m-49-26q10 3 32 0m12 2 24-4 11 6" stroke="#ffce72" stroke-width="2"/>
+              <path fill="url(#twill)" stroke="#e7924a" stroke-width="1.5" d="m53 92 20-3 16 8 1 9-8 5-9 12q-12-6-28-5l3-18Z"/>
+              <path fill="#1b203c" stroke="url(#trim)" stroke-width="2.4" d="m50 96 18-2 16 11-11 12q-12-5-26-4Z"/>
+              <path fill="#ffd57e" d="m63 96-3 8-9 3 8 1 5 7 3-7 8-2-8-3Z"/>
+              <path fill="#822137" d="m63 101 3 5-3 5-3-5Z"/>
+              <path fill="#f59448" d="M113 93q15-3 32 0c29 20 53 39 66 66q-25-34-60-61Zm15-2q22-10 53 8-17-14-33-14Z"/>
+              <path fill="#feb454" d="m134 94 6 18 17 13-14-3 4 17-13-18-15-8 12-1-1-9-16-6Z"/>
+              <path fill="#b82138" d="m132 104 8 13-4 1Z"/>
+              <path d="M128 98q11 11 14 26" stroke="#ffe9ac"/>
+              </svg>
+            </div>
+          </div>
+          <div class="embers"></div>
+        </div>
+        <div class="intro">
+          <h1 id="title"><img src="assets/art/judul.svg" alt="Epic Conquest 2" width="770" height="300"></h1>
+          <p>Ikuti jejak Claris dan Chase di luar tembok ibu kota.</p>
+          <div class="hero-actions">
+            <a class="plaque explore" href="#karakter"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg>Kenali karakter</a>
+            <a class="trailer" href="https://www.youtube.com/watch?v=YmrryhJUuRc" target="_blank" rel="noopener noreferrer" aria-label="Tonton trailer Epic Conquest 2 di YouTube, tab baru"><span class="play-ring"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>Tonton trailer</a>
+          </div>
+        </div>
+        <div class="hero-baseline">
+          <div class="times" role="group" aria-label="Suasana beranda" hidden>
+            <button type="button" aria-label="Fajar" title="Fajar" aria-pressed="true" data-sky="fajar"><svg class="icon" aria-hidden="true"><use href="#i-dawn"/></svg></button>
+            <button type="button" aria-label="Senja" title="Senja" aria-pressed="false" data-sky="senja"><svg class="icon" aria-hidden="true"><use href="#i-dusk"/></svg></button>
+            <button type="button" aria-label="Malam" title="Malam" aria-pressed="false" data-sky="malam"><svg class="icon" aria-hidden="true"><use href="#i-night"/></svg></button>
+            <span id="sky-name" aria-hidden="true">Fajar</span>
+          </div>
+          <a class="scroll-hint" href="#karakter" aria-label="Lanjut ke karakter"><svg class="icon" aria-hidden="true"><use href="#i-south"/></svg></a>
+          <a class="location" href="#dunia" aria-label="Kunjungi The Capital"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>The Capital</a>
+        </div>
+      </section>
+      <section id="karakter" class="portrait chapter" aria-labelledby="characters-heading" data-choice="claris">
+        <div class="spread">
+          <h2 id="characters-heading" class="chapter-label">Karakter</h2>
+          <div class="rosette" aria-hidden="true">
+            <img alt="" src="assets/art/claris.webp" width="1152" height="1152" data-art="claris" class="shown" loading="lazy">
+            <img alt="" src="assets/art/chase.webp" width="1152" height="1152" data-art="chase" loading="lazy">
+            <img alt="" src="assets/art/amy.webp" width="1152" height="1152" data-art="amy" loading="lazy">
+          </div>
+          <div class="bio" aria-live="polite" aria-atomic="true">
+            <div data-copy="claris">
+              <h3>Claris</h3>
+              <p class="role">Kesatria pemula</p>
+              <p>Banyak orang meragukan kemampuan Claris. Saat mendapat kesempatan keluar dari ibu kota, ia bertekad membuktikan bahwa mereka salah.</p>
+            </div>
+            <div data-copy="chase" hidden>
+              <h3>Chase</h3>
+              <p class="role">Peneliti iblis</p>
+              <p>Dulu Chase ingin mengikuti jejak ibunya sebagai kesatria. Kini ia lebih suka menyendiri dan menghabiskan waktu untuk meneliti iblis.</p>
+            </div>
+            <div data-copy="amy" hidden>
+              <h3>Amy</h3>
+              <p class="role">Pemburu harta karun</p>
+              <p>Bagi Amy, pilar yang tertimbun pasir adalah petunjuk. Perburuannya akan harta karun membawanya ke reruntuhan kuno di Danos Desert.</p>
+            </div>
+          </div>
+          <div class="party" role="group" aria-label="Pilih karakter">
+            <button type="button" data-select="claris" aria-pressed="true"><img src="assets/art/claris.webp" width="76" height="76" loading="lazy" alt="">Claris</button>
+            <button type="button" data-select="chase" aria-pressed="false"><img src="assets/art/chase.webp" width="76" height="76" loading="lazy" alt="">Chase</button>
+            <button type="button" data-select="amy" aria-pressed="false"><img src="assets/art/amy.webp" width="76" height="76" loading="lazy" alt="">Amy</button>
+          </div>
+          <a class="chapter-link" href="#dunia">Jelajahi dunia <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </section>
+
+      <section id="dunia" class="atlas chapter" aria-labelledby="atlas-heading" data-choice="capital">
+        <div class="panoramas" aria-hidden="true">
+          <img src="assets/art/senja.webp" width="2560" height="1536" alt="" data-art="capital" class="shown" loading="lazy">
+          <img src="assets/art/kalem.webp" width="2080" height="1248" alt="" data-art="kalem" loading="lazy">
+          <img src="assets/art/danos.webp" width="2080" height="1248" alt="" data-art="danos" loading="lazy">
+        </div>
+        <div class="atlas-inner">
+          <h2 id="atlas-heading" class="chapter-label">Dunia</h2>
+          <div class="region" aria-live="polite" aria-atomic="true">
+            <div data-copy="capital">
+              <h3>The Capital</h3>
+              <p>Petualangan Claris bermula di ibu kota. Dari seberang jembatan, kamu bisa melihat jendela-jendela istana mulai menyala saat senja.</p>
+            </div>
+            <div data-copy="kalem" hidden>
+              <h3>Kalem Woods</h3>
+              <p>Ikuti cahaya kunang-kunang sampai ke tepi kolam. Di balik sulur yang membelit gerbang batu, jalan setapak menghilang di antara pepohonan.</p>
+            </div>
+            <div data-copy="danos" hidden>
+              <h3>Danos Desert</h3>
+              <p>Bayangan pilar memanjang di atas bukit pasir. Di antara reruntuhan, seberkas cahaya merah menarik perhatian para pemburu harta karun.</p>
+            </div>
+          </div>
+          <div class="destinations" role="group" aria-label="Pilih wilayah">
+            <button type="button" data-select="capital" aria-pressed="true"><img src="assets/art/senja.webp" loading="lazy" width="256" height="154" alt=""><span>The Capital</span></button>
+            <button type="button" data-select="kalem" aria-pressed="false"><img src="assets/art/kalem.webp" loading="lazy" width="256" height="154" alt=""><span>Kalem Woods</span></button>
+            <button type="button" data-select="danos" aria-pressed="false"><img src="assets/art/danos.webp" loading="lazy" width="256" height="154" alt=""><span>Danos Desert</span></button>
+          </div>
+          <a class="chapter-link" href="#bermain">Cara bermain <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </section>
+
+      <section class="build chapter" id="bermain" aria-labelledby="play-heading">
+        <div class="build-inner">
+          <div class="instructions">
+            <h2 id="play-heading" class="chapter-label">Cara bermain</h2>
+            <h3>Bagi poin <br>atributmu</h3>
+            <p>Coba bagikan tiga poin untuk satu kali naik level. Pilih satu atribut atau gabungkan beberapa untuk melihat pengaruhnya.</p>
+            <div class="build-result" aria-live="polite" aria-atomic="true">
+              <p id="result">Ingin lebih gesit? Coba tambah satu poin AGI.</p>
+            </div>
+          </div>
+          <div class="allocation" role="group" aria-label="Simulasi pembagian tiga poin atribut">
+            <div class="points-head">
+              <div>Sisa poin <strong id="remaining">3</strong><span> / 3</span></div>
+              <button type="button" id="reset" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2 5.3M4 5v7h7"/></svg> Ulangi</button>
+            </div>
+            <div class="attribute" data-effect="kekuatan serangan">
+              <div class="stat"><b>STR</b><span>Kekuatan</span></div>
+              <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <button type="button" class="less" aria-label="Kurangi STR" disabled>−</button><output aria-label="Poin STR">0</output><button type="button" class="more" aria-label="Tambah STR">+</button>
+            </div>
+            <div class="attribute" data-effect="kapasitas mana">
+              <div class="stat"><b>INT</b><span>Kecerdasan</span></div>
+              <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <button type="button" class="less" aria-label="Kurangi INT" disabled>−</button><output aria-label="Poin INT">0</output><button type="button" class="more" aria-label="Tambah INT">+</button>
+            </div>
+            <div class="attribute" data-effect="akurasi">
+              <div class="stat"><b>DEX</b><span>Ketepatan</span></div>
+              <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <button type="button" class="less" aria-label="Kurangi DEX" disabled>−</button><output aria-label="Poin DEX">0</output><button type="button" class="more" aria-label="Tambah DEX">+</button>
+            </div>
+            <div class="attribute" data-effect="kecepatan serangan">
+              <div class="stat"><b>AGI</b><span>Kelincahan</span></div>
+              <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <button type="button" class="less" aria-label="Kurangi AGI" disabled>−</button><output aria-label="Poin AGI">0</output><button type="button" class="more" aria-label="Tambah AGI">+</button>
+            </div>
+            <div class="attribute" data-effect="daya tahan">
+              <div class="stat"><b>VIT</b><span>Vitalitas</span></div>
+              <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <button type="button" class="less" aria-label="Kurangi VIT" disabled>−</button><output aria-label="Poin VIT">0</output><button type="button" class="more" aria-label="Tambah VIT">+</button>
+            </div>
+            <p class="note">Simulasi ini tidak mengubah atribut di dalam game.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="stores" id="unduh" aria-labelledby="stores-heading">
+        <img class="stores-emblem" src="assets/art/lambang.svg" width="100" height="83" alt="" loading="lazy">
+        <h2 id="stores-heading">Mulai petualanganmu</h2>
+        <p>Unduh Epic Conquest 2 untuk Android atau PC Windows.</p>
+        <div class="outlets">
+          <a href="https://play.google.com/store/apps/details?id=com.GacoGames.EC2&amp;hl=id" target="_blank" rel="noopener noreferrer" aria-label="Buka Epic Conquest 2 di Google Play, tab baru">
+            <svg class="store-icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4q0-3 3-1l21 12q2 1 0 2L7 29q-3 2-3-1ZM5 3l17 17M5 29l17-17"/></svg>
+            Google Play<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+          </a>
+          <a href="https://store.steampowered.com/app/1235360/Epic_Conquest_2/?l=indonesian" target="_blank" rel="noopener noreferrer" aria-label="Buka Epic Conquest 2 di Steam, tab baru">
+            <svg class="store-icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="27" height="18" rx="2"/><path d="M11 27h10m-5-4v4"/></svg>
+            Steam<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>Konsep situs penggemar. Epic Conquest 2 adalah karya Gaco Games.</p>
+      <a href="#beranda">Kembali ke atas <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </footer>
+  </body>
+</html>
