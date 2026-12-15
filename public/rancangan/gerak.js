@@ -104,48 +104,181 @@ music.addEventListener('click', async () => {
 theme.addEventListener('play', syncAudio);
 theme.addEventListener('pause', syncAudio);
 
-// Kedua bab menggunakan pemilih yang sama. Tombol dan teks tetap bisa diakses saat gambar berganti.
-function setupSelector(section) {
+// Pilihan karakter dan wilayah menerima klik, sentuhan, dan tombol arah.
+function setupSelector(section, onChange) {
   const choices = [...section.querySelectorAll('[data-select]')];
   const images = section.querySelectorAll('[data-art]');
   const panels = section.querySelectorAll('[data-copy]');
+  const folio = section.querySelector('.folio b');
+  const keys = choices.map((button) => button.dataset.select);
 
   function select(key) {
-    if (section.dataset.choice === key) return;
+    const index = keys.indexOf(key);
+    if (index === -1 || key === section.dataset.choice) return;
     section.dataset.choice = key;
-    for (const option of choices) {
-      option.setAttribute('aria-pressed', String(option.dataset.select === key));
+    for (const button of choices) {
+      button.setAttribute('aria-pressed', String(button.dataset.select === key));
     }
     for (const panel of panels) panel.hidden = panel.dataset.copy !== key;
     for (const image of images) image.classList.toggle('shown', image.dataset.art === key);
+    if (folio) folio.textContent = String(index + 1).padStart(2, '0');
+    onChange?.(key);
   }
 
-  for (const button of choices) {
-    button.addEventListener('click', () => select(button.dataset.select));
+  function step(amount, from = keys.indexOf(section.dataset.choice)) {
+    const index = (from + amount + choices.length) % choices.length;
+    select(keys[index]);
+    return choices[index];
   }
 
-  // Geser horizontal pada ilustrasi. Gerakan vertikal tetap menggulir halaman.
-  let start;
-  section.addEventListener('touchstart', (e) => {
-    start = e.touches.length === 1 && !e.target.closest('button, a') ? e.touches[0] : null;
-  }, { passive: true });
-  section.addEventListener('touchcancel', () => { start = null; });
-  section.addEventListener('touchend', (e) => {
-    if (!start) return;
-    const dx = start.clientX - e.changedTouches[0].clientX;
-    const dy = start.clientY - e.changedTouches[0].clientY;
-    start = null;
-    if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
-    const index = choices.findIndex((option) => option.dataset.select === section.dataset.choice);
-    const next = (index + Math.sign(dx) + choices.length) % choices.length;
-    select(choices[next].dataset.select);
-  }, { passive: true });
-  return select;
+  choices.forEach((button, index) => {
+    button.addEventListener('click', () => select(keys[index]));
+    button.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const moves = { ArrowLeft: -1, ArrowRight: 1, Home: -index, End: choices.length - 1 - index };
+      if (!Object.hasOwn(moves, event.key)) return;
+      event.preventDefault();
+      step(moves[event.key], index).focus({ preventScroll: true });
+    });
+  });
+  section.querySelector('.prev')?.addEventListener('click', () => step(-1));
+  section.querySelector('.next')?.addEventListener('click', () => step(1));
+
+  return { select, step };
 }
 
-setupSelector(document.querySelector('#karakter'));
-const showRegion = setupSelector(document.querySelector('#dunia'));
-document.querySelector('.location').addEventListener('click', () => showRegion('capital'));
+function enableSwipe(section, step) {
+  // Geser horizontal pada ilustrasi. Gerakan vertikal tetap menggulir halaman.
+  let start;
+  let swiped = false;
+  section.addEventListener('touchstart', (event) => {
+    swiped = false;
+    const control = event.target.closest('button:not(.cameo), a, #codex');
+    start = event.touches.length === 1 && !control ? event.touches[0] : null;
+  }, { passive: true });
+  section.addEventListener('touchcancel', () => { start = null; });
+  section.addEventListener('touchend', (event) => {
+    if (!start) return;
+    const dx = start.clientX - event.changedTouches[0].clientX;
+    const dy = start.clientY - event.changedTouches[0].clientY;
+    start = null;
+    if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
+    swiped = true;
+    step(Math.sign(dx));
+  }, { passive: true });
+  section.addEventListener('click', (event) => {
+    if (swiped && event.detail && event.target.closest('.cameo')) event.stopPropagation();
+    swiped = false;
+  }, true);
+}
+
+// Setiap pilihan memiliki alamat sendiri. Pergantian profil tidak menambah riwayat browser.
+const gallery = document.querySelector('#karakter');
+const shortcuts = [...document.querySelectorAll('[data-jump]')];
+const portrait = gallery.querySelector('.cameo');
+const artwork = document.querySelector('#artwork');
+function updateArtwork() {
+  const panel = gallery.querySelector('.bio > div:not([hidden])');
+  const name = panel.querySelector('h3').textContent;
+  portrait.setAttribute('aria-label', 'Perbesar potret ' + name);
+  const art = gallery.querySelector('.likeness .shown');
+  const large = artwork.querySelector('.large-art');
+  large.src = art.src;
+  large.alt = art.alt;
+  artwork.querySelector('#art-title').textContent = name;
+  artwork.querySelector('#art-role').textContent = panel.querySelector('.role').textContent;
+}
+const characters = setupSelector(gallery, (key) => {
+  updateArtwork();
+  const hash = '#karakter-' + key;
+  if (location.hash !== hash) history.replaceState(history.state, '', hash);
+});
+updateArtwork();
+enableSwipe(gallery, characters.step);
+portrait.addEventListener('click', () => artwork.showModal());
+artwork.querySelector('.back-art').addEventListener('click', () => characters.step(-1));
+artwork.querySelector('.forward-art').addEventListener('click', () => characters.step(1));
+artwork.addEventListener('keydown', (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === 'ArrowLeft') characters.step(-1);
+  if (event.key === 'ArrowRight') characters.step(1);
+});
+function followShortcut(instant = false) {
+  const shortcut = shortcuts.find((link) => link.hash === location.hash);
+  if (!shortcut) return;
+  characters.select(shortcut.dataset.jump);
+  gallery.focus({ preventScroll: true });
+  gallery.scrollIntoView({ behavior: instant ? 'instant' : 'auto' });
+}
+window.addEventListener('hashchange', () => followShortcut());
+for (const link of shortcuts) {
+  // Tautan ke profil aktif tidak memicu hashchange untuk kedua kalinya.
+  link.addEventListener('click', () => {
+    if (link.hash === location.hash) followShortcut();
+  });
+}
+followShortcut(true);
+const atlas = document.querySelector('#dunia');
+const regions = setupSelector(atlas);
+enableSwipe(atlas, regions.step);
+document.querySelector('.location').addEventListener('click', () => regions.select('capital'));
+
+// Dialog bawaan browser menangani Escape dan mengembalikan fokus ke tombol asal.
+const codex = document.querySelector('#codex');
+const query = document.querySelector('#search');
+const clearSearch = document.querySelector('.clear-search');
+const list = document.querySelector('#people');
+const noMatch = codex.querySelector('.empty');
+const matches = document.querySelector('#matches');
+const people = [...list.children].map((row) => ({
+  row,
+  name: row.querySelector('strong').textContent.toLowerCase(),
+  text: [...row.querySelectorAll('strong, span, p')].map((node) => node.textContent).join(' ').toLowerCase(),
+}));
+function filterPeople() {
+  const search = query.value.trim().toLowerCase();
+  const terms = search.split(/\s+/);
+  let count = 0;
+  // Dahulukan kecocokan nama, lalu tampilkan tokoh lain yang berkaitan.
+  const exact = people.find((person) => person.name === search);
+  if (list.dataset.first !== (exact?.name || '')) {
+    list.replaceChildren(...people.map(({ row }) => row));
+    if (exact) list.prepend(exact.row);
+    list.dataset.first = exact?.name || '';
+  }
+  for (const { row, text } of people) {
+    row.hidden = !terms.every((term) => text.includes(term));
+    if (!row.hidden) count++;
+  }
+  matches.textContent = count + ' catatan';
+  clearSearch.hidden = !query.value;
+  list.hidden = count === 0;
+  noMatch.hidden = count > 0;
+  list.scrollTop = 0;
+}
+function clearPeople() {
+  query.value = '';
+  filterPeople();
+  query.focus();
+}
+query.addEventListener('input', filterPeople);
+clearSearch.addEventListener('click', clearPeople);
+noMatch.querySelector('button').addEventListener('click', clearPeople);
+for (const button of document.querySelectorAll('[aria-controls="codex"]')) {
+  button.addEventListener('click', () => {
+    query.value = button.dataset.person || '';
+    filterPeople();
+    codex.showModal();
+    list.scrollTop = 0;
+  });
+}
+for (const dialog of [codex, artwork]) {
+  dialog.addEventListener('click', (event) => {
+    if (event.target !== dialog) return;
+    const { top, bottom, left, right } = dialog.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dialog.close();
+  });
+}
 
 // Simulasi hanya menghitung poin bebas, tanpa menyimpan data apa pun.
 const rows = [...document.querySelectorAll('.attribute')];

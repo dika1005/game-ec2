@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-340 -340 680 680" fill="none" stroke="#ffd787">
+  <defs>
+    <linearGradient id="g" x1="0" x2=".55" y2="1"><stop stop-color="#fff9c6"/><stop offset=".28" stop-color="#fbba5c"/><stop offset=".6" stop-color="#ffffde"/><stop offset="1" stop-color="#cf9149"/></linearGradient>
+    <linearGradient id="b" x1="0" x2="0" y2="1"><stop stop-color="#fbb368" stop-opacity=".24"/><stop offset="1" stop-color="#f5c672" stop-opacity=".02"/></linearGradient>
+    <g id="facet">
+      <path d="M0-310Q0-265 51-244L0-157-51-244Q0-265 0-310Z" fill="url(#b)" opacity=".57"/>
+      <path d="M0-294 7-267 39-250 0-178-39-250-7-267Z" stroke-width="1.5" opacity=".57"/>
+      <path d="M0-313 4-307 0-301-4-307ZM0-277 6-257 22-254 6-250 0-220-6-250-22-254-6-257Z" fill="url(#g)"/>
+      <path d="M0-268 3-254 0-239-3-254Z" fill="#a25131" stroke="none"/>
+      <path d="M0-300v8m14-7-1 6m12-6-1 5m14-3-1 5m14-3-1 5m13-3-2 7m14-5-2 8" opacity=".72"/>
+      <circle cy="-289" r="2.9" fill="#fff5d2"/>
+    </g>
+    <g id="beam">
+      <use href="#facet"/><use href="#facet" transform="rotate(15)"/><use href="#facet" transform="rotate(30)"/>
+      <path d="M0-337 6-315 18-308 6-300 0-265-6-300-18-308-6-315Z" stroke="url(#g)" stroke-width="1.8" fill="#242039"/>
+      <path d="M0-328 3-311 9-307 3-304 0-279-3-304-9-307-3-311Z" fill="url(#g)"/>
+    </g>
+    <g id="quarter"><use href="#beam"/><use href="#beam" transform="rotate(45)"/></g>
+  </defs>
+  <g opacity=".64"><circle r="220"/><circle r="230"/><circle r="238" stroke-dasharray="22 9"/><circle r="281" stroke-width="2"/>
+  <circle r="287"/><circle r="300"/><circle r="304" stroke-dasharray="1 4"/><circle r="312"/><circle r="326" stroke-dasharray="1 6"/></g>
+  <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/><use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+</svg>
