@@ -1790,26 +1790,35 @@ function setupSelector(section, onChange) {
 function enableSwipe(section, step) {
   // Geser horizontal pada ilustrasi. Gerakan vertikal tetap menggulir halaman.
   let start;
-  let swiped = false;
   section.addEventListener('touchstart', (event) => {
-    swiped = false;
     const control = event.target.closest('button:not(.cameo), a, #codex');
-    start = event.touches.length === 1 && !control ? event.touches[0] : null;
+    const touch = event.touches[0];
+    start = event.touches.length === 1 && !control
+      ? { x: touch.clientX, y: touch.clientY, id: touch.identifier }
+      : null;
   }, { passive: true });
+  section.addEventListener('touchmove', (event) => {
+    if (!start || event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    const dx = start.x - touch.clientX;
+    const dy = start.y - touch.clientY;
+    if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.8 && event.cancelable) {
+      event.preventDefault();
+    }
+  }, { passive: false });
   section.addEventListener('touchcancel', () => { start = null; });
   section.addEventListener('touchend', (event) => {
-    if (!start) return;
-    const dx = start.clientX - event.changedTouches[0].clientX;
-    const dy = start.clientY - event.changedTouches[0].clientY;
+    if (!start || event.touches.length) return;
+    const touch = [...event.changedTouches].find((point) => point.identifier === start.id);
+    if (!touch) return;
+    const dx = start.x - touch.clientX;
+    const dy = start.y - touch.clientY;
     start = null;
     if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
-    swiped = true;
+    // Batalkan klik sintetis yang kadang mengikuti gerakan geser.
+    if (event.cancelable) event.preventDefault();
     step(Math.sign(dx));
-  }, { passive: true });
-  section.addEventListener('click', (event) => {
-    if (swiped && event.detail && event.target.closest('.cameo')) event.stopPropagation();
-    swiped = false;
-  }, true);
+  }, { passive: false });
 }
 
 // Setiap pilihan memiliki alamat sendiri. Pergantian profil tidak menambah riwayat browser.

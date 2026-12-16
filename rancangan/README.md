@@ -1,27 +1,53 @@
 # Fajar di The Capital
 
-Konsep situs penggemar Epic Conquest 2. Buka [prototipe interaktif](Epic-Conquest-2.html) di browser. Gambar, font, gerakan, dan musik sudah ada dalam satu file. Trailer di YouTube serta halaman Google Play dan Steam memerlukan koneksi internet.
+Konsep situs penggemar Epic Conquest 2 dengan galeri delapan karakter dan 24 catatan tokoh pendukung. Buka [prototipe interaktif](Epic-Conquest-2.html) langsung di browser. Ilustrasi, font, interaksi, dan musik sudah tertanam dalam satu file sehingga pratinjau bisa dipakai tanpa internet. Trailer YouTube serta tautan Google Play, App Store, dan Steam memerlukan koneksi internet.
 
-[Lihat komposisi desktop dan HP](pratinjau/gambaran.jpg) · [Tonton tur 31 detik](pratinjau/tur.mp4) · [Baca rancangan lima halaman](Konsep.pdf)
+[Lihat gambaran keseluruhan](pratinjau/gambaran.jpg) atau [baca dokumen rancangan](Konsep.pdf).
 
 ## Alur yang bisa dicoba
 
-1. **Beranda** menampilkan istana dari tebing. Pilih fajar, senja, atau malam di kiri bawah. Ikon di sebelah tombol Unduh mengatur musik dan gerak latar. Musik mulai dalam keadaan mati.
-2. **Karakter** memperkenalkan Claris, Chase, dan Amy lewat lambang kaca patri. Pilih nama atau geser gambar di HP.
-3. **Dunia** memuat panorama The Capital, Kalem Woods, dan Danos Desert. Ketuk gambar kecil untuk berpindah wilayah.
-4. **Cara bermain** memberi tiga poin untuk mencoba kombinasi atribut. Tekan Ulangi untuk mengembalikan semua poin. Simulasi ini berdiri sendiri dan tidak terhubung ke akun game.
-5. **Unduh** membuka pilihan toko untuk Android dan PC Windows.
+1. **Beranda** menampilkan istana dari tebing. Pilih fajar, senja, atau malam di kiri bawah. Ikon di dekat tombol Unduh mengatur musik dan gerak latar. Musik mulai dalam keadaan mati. Delapan wajah kecil membuka profil karakter secara langsung.
+2. **Karakter** memuat Claris, Chase, Amy, Alaster, Edna, Louisa, Elze, dan Zerav. Masing-masing memiliki potret, cerita singkat, peran, dan satu kemampuan. Pilih wajah, tekan tombol sebelumnya atau berikutnya, atau geser pada ilustrasi di HP. Saat fokus berada pada pilihan karakter, tombol arah, Home, dan End juga bisa digunakan.
+3. **Potret besar** terbuka saat ilustrasi karakter diketuk. Geser atau gunakan tombol panah untuk melihat potret lain. Tombol tutup, Escape, atau ketukan di luar area potret mengembalikan pengunjung ke galeri. Pilihan terakhir tetap ditampilkan.
+4. **Tokoh pendukung** membuka daftar 24 catatan yang bisa dicari berdasarkan nama, tempat, dan peran. Nama seperti Zero, Aina, Bella, atau Miria di dalam cerita juga membuka catatan terkait. Hasil yang sama persis dengan nama pencarian didahulukan. Gunakan tombol bersihkan untuk menampilkan semua catatan kembali.
+5. **Dunia** memuat panorama The Capital, Kalem Woods, dan Danos Desert. Ketuk gambar kecil atau geser pada panorama untuk berpindah wilayah.
+6. **Cara bermain** menyediakan tiga poin untuk mencoba kombinasi STR, INT, DEX, AGI, dan VIT. Tekan Ulangi untuk mengembalikan semua poin. Simulasi ini tidak terhubung ke akun game.
+7. **Unduh** membuka pilihan Google Play untuk Android, App Store untuk iPhone dan iPad, serta Steam untuk PC Windows.
+
+Profil memiliki tautan sendiri. Misalnya, buka `Epic-Conquest-2.html#karakter-elze` untuk langsung melihat Elze. Pergantian pilihan di dalam galeri memperbarui alamat tanpa menambah langkah dalam riwayat browser.
+
+## Gambar pratinjau
+
+| Tampilan | Desktop | HP |
+| --- | --- | --- |
+| Beranda | [desktop.png](pratinjau/desktop.png) | [hp.png](pratinjau/hp.png) |
+| Galeri karakter | [karakter.png](pratinjau/karakter.png) | [karakter-hp.png](pratinjau/karakter-hp.png) |
+
+[Daftar tokoh pendukung](pratinjau/tokoh.png) memperlihatkan pencarian dan ilustrasi kecilnya. [Gambaran gabungan](pratinjau/gambaran.jpg) merangkum tampilan utama.
+
+[Lembar delapan karakter](pratinjau/semua-karakter.jpg) menampilkan seluruh potret dan peran dalam satu gambar. Detail ilustrasi dapat dilihat pada [potret besar desktop](pratinjau/potret.png) atau [potret besar HP](pratinjau/potret-hp.png). [Daftar tokoh versi HP](pratinjau/tokoh-hp.png) juga tersedia.
+
+[Tur 31 detik](pratinjau/tur.mp4) disimpan sebagai arsip versi awal yang masih menampilkan tiga lambang kaca patri. Video tersebut belum memuat galeri delapan potret dan daftar tokoh pada rancangan sekarang.
 
 ## Pilihan visual
 
-Judul, ajakan utama, dan trailer berada di sisi kiri layar desktop. Di layar HP, bagian itu pindah ke bawah istana agar penjelajah tetap terlihat. Cinzel dipakai untuk judul, Plus Jakarta Sans untuk teks dan navigasi. Biru gelap `#0d1b33` menopang teks gading `#fff6dc` dan aksen emas `#f8d390`.
+Judul, ajakan utama, dan trailer berada di sisi kiri layar desktop. Di layar HP, bagian itu berada di bawah istana agar penjelajah tetap terlihat. Cinzel digunakan untuk judul, sedangkan Plus Jakarta Sans digunakan untuk teks dan navigasi. Biru gelap `#0d1b33` menopang teks gading `#fff6dc` dan aksen emas `#f8d390`.
 
-Kabut, cahaya, syal, dan jubah bergerak lembut di beranda. Pergantian waktu berlangsung 800 milidetik dan panorama wilayah memudar selama 600 milidetik. Pengaturan pengurangan gerak di perangkat menjeda animasi latar dan menyingkat transisi.
+Galeri menempatkan potret besar di dalam bingkai emas. Latar dan warna aksennya mengikuti karakter yang dipilih. Potret tetap berupa ilustrasi statis. Ornamen, perubahan suasana, dan panorama melengkapi interaksi. Pengaturan pengurangan gerak dari perangkat menjeda gerakan latar dan menyingkat transisi.
 
-Ilustrasi penjelajah, lambang, panorama, dan musik merupakan kreasi orisinal untuk konsep ini. Nama serta cerita singkat membantu membayangkan isi situs. Epic Conquest 2 adalah karya Gaco Games. Konsep ini belum diterbitkan sebagai situs resmi.
+Ilustrasi karakter merupakan interpretasi penggemar yang dibuat untuk konsep ini. Daftar pendukung memakai 16 potret kecil serta delapan lambang hias untuk tokoh yang rupanya belum dipastikan. Catatan tersebut merupakan pilihan tokoh untuk pratinjau dan belum mencakup seluruh NPC atau musuh di dalam game. Epic Conquest 2 adalah karya Gaco Games. Konsep ini belum diterbitkan sebagai situs resmi.
 
 ## Berkas yang bisa disunting
 
-- [Tata letak dan teks](../public/rancangan/index.html), [gaya dan animasi](../public/rancangan/gaya.css), serta [interaksi](../public/rancangan/gerak.js) disimpan terpisah dari halaman utama Next.js. Dengan server proyek berjalan, alamatnya `/rancangan/index.html`.
-- [Arsip sumber ilustrasi dan musik](Sumber-ilustrasi.zip) menyertakan panduan render, SVG, skrip Python, dan lisensi font yang diperlukan. Syal dan jubah yang dianimasikan berada di dalam SVG pada berkas HTML. Lisensi kedua font situs ada di `public/rancangan/assets/fonts/`.
-- Setelah menyunting versi sumber, jalankan `node rancangan/kemas.mjs` dari direktori proyek untuk memperbarui HTML mandiri. Tangkapan layar, video, dan PDF merekam versi rancangan ini dan tidak ikut diperbarui oleh perintah tersebut.
+- [Tata letak dan teks](../public/rancangan/index.html), [gaya dan animasi](../public/rancangan/gaya.css), serta [interaksi](../public/rancangan/gerak.js) berada di `public/rancangan/`. Dengan server proyek berjalan, buka `/rancangan/index.html`.
+- Potret utama tersimpan sebagai SVG di `public/rancangan/assets/potret/`. Potret kecil dan lambang pendukung tersimpan di `public/rancangan/assets/tokoh/`. Bingkai dan ornamen berada di `public/rancangan/assets/art/`. SVG dapat disunting langsung dengan editor vektor atau editor kode.
+- [Arsip sumber ilustrasi dan musik](Sumber-ilustrasi.zip) mempertahankan skrip Python panorama, musik, dan lambang versi awal. Arsip juga memuat SVG potret serta tokoh dari versi sekarang. Generator Python untuk potret baru tidak tersedia di arsip. Panduan di dalamnya menjelaskan bagian yang dapat dirender ulang dan bagian yang disunting langsung.
+- Font dan lisensinya tersedia di `public/rancangan/assets/fonts/` serta disertakan dalam arsip. Musik diputar setelah pengunjung menekan kontrolnya. Tidak ada pemanggilan API gambar atau biaya API dari prototipe.
+
+Setelah menyunting versi sumber, jalankan perintah berikut dari direktori proyek untuk memperbarui HTML mandiri.
+
+```sh
+node rancangan/kemas.mjs
+```
+
+Gambar pratinjau, video, PDF, dan arsip sumber tidak diperbarui oleh perintah tersebut. Jika sumber diubah lagi, hasil ekspor yang bersangkutan perlu dibuat ulang agar isinya tetap sesuai.
