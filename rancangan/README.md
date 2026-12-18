@@ -10,7 +10,7 @@ Konsep situs penggemar Epic Conquest 2 dengan galeri delapan karakter dan 24 cat
 2. **Karakter** memuat Claris, Chase, Amy, Alaster, Edna, Louisa, Elze, dan Zerav. Masing-masing memiliki potret, cerita singkat, peran, dan satu kemampuan. Pilih wajah, tekan tombol sebelumnya atau berikutnya, atau geser pada ilustrasi di HP. Saat fokus berada pada pilihan karakter, tombol arah, Home, dan End juga bisa digunakan.
 3. **Potret besar** terbuka saat ilustrasi karakter diketuk. Geser atau gunakan tombol panah untuk melihat potret lain. Tombol tutup, Escape, atau ketukan di luar area potret mengembalikan pengunjung ke galeri. Pilihan terakhir tetap ditampilkan.
 4. **Tokoh pendukung** membuka daftar 24 catatan yang bisa dicari berdasarkan nama, tempat, dan peran. Nama seperti Zero, Aina, Bella, atau Miria di dalam cerita juga membuka catatan terkait. Hasil yang sama persis dengan nama pencarian didahulukan. Gunakan tombol bersihkan untuk menampilkan semua catatan kembali.
-5. **Dunia** memuat panorama The Capital, Kalem Woods, dan Danos Desert. Ketuk gambar kecil atau geser pada panorama untuk berpindah wilayah.
+5. **Dunia** memuat panorama The Capital, Kalem Woods, Danos Desert, Hargash, Volcano, Archipelago, dan Demon World. Ketuk gambar kecil atau geser pada panorama untuk berpindah wilayah.
 6. **Cara bermain** menyediakan tiga poin untuk mencoba kombinasi STR, INT, DEX, AGI, dan VIT. Tekan Ulangi untuk mengembalikan semua poin. Simulasi ini tidak terhubung ke akun game.
 7. **Unduh** membuka pilihan Google Play untuk Android, App Store untuk iPhone dan iPad, serta Steam untuk PC Windows.
 
@@ -22,6 +22,7 @@ Profil memiliki tautan sendiri. Misalnya, buka `Epic-Conquest-2.html#karakter-el
 | --- | --- | --- |
 | Beranda | [desktop.png](pratinjau/desktop.png) | [hp.png](pratinjau/hp.png) |
 | Galeri karakter | [karakter.png](pratinjau/karakter.png) | [karakter-hp.png](pratinjau/karakter-hp.png) |
+| Dunia (peta) | [dunia.png](pratinjau/dunia.png) | [dunia-hp.png](pratinjau/dunia-hp.png) |
 
 [Daftar tokoh pendukung](pratinjau/tokoh.png) memperlihatkan pencarian dan ilustrasi kecilnya. [Gambaran gabungan](pratinjau/gambaran.jpg) merangkum tampilan utama.
 

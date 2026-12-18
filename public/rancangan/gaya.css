@@ -784,7 +784,7 @@ dialog button { scroll-margin: 0; }
 .atlas-inner { text-shadow: 0 2px 8px #0409178c; }
 .region { min-height: clamp(241px, 18.2vw, 301px); }
 .region p { max-width: min(42ch, 43vw); }
-.destinations { display: flex; gap: clamp(12px, 1.46vw, 26px); margin: 33px 0 24px; }
+.destinations { display: flex; flex-wrap: wrap; gap: clamp(14px, 1.46vw, 26px) clamp(12px, 1.46vw, 26px); margin: 33px 0 24px; }
 .destinations button { width: clamp(137px, 12vw, 192px); padding: 5px; isolation: isolate; position: relative; transition: color 160ms ease; }
 .destinations button::before, .destinations button::after {
   content: '';
